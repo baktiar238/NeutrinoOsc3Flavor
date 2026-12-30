@@ -64,7 +64,7 @@ total_theta = np.arccos(1 - (L**2 / (2 * R**2)))
 
 segments = []
 for i in range(num_slices):
-    s_current = s_edges[i]
+    s_current = s_edges[i] + 0.5 * ds_km   # slice midpoint
     r_val = np.sqrt(R**2 + s_current**2 + 2 * R * s_current * np.cos(theta_zenith))
     x_val = r_val / R
     rho_val = get_prem_density(r_val)
@@ -122,9 +122,11 @@ for CP in deltaCP_list:
     # PLOT 1: Survival Probability Across The Energy Spectrum
     plt.figure(figsize=(10, 5))
     plt.xscale('log')
-    plt.xticks(ticks, labels)
+    ax = plt.gca()
+    ax.xaxis.set_major_formatter(ticker.ScalarFormatter())
+    plt.xticks([0.5, 1, 2, 5, 10, 20, 40])
     plt.plot(E, P_uu_vals, label="$\\nu_{\\mu} \\rightarrow \\ \\nu_{\\mu}$", color='orange', lw=1.5)
-    plt.xlabel(r"$E$ (MeV)")
+    plt.xlabel(r"$E$ (GeV)")
     plt.ylabel("Survival Probability")
     plt.title(fr"PREM Model Survival Probability ($\theta_{{zenith}}$ = {np.rad2deg(theta_zenith):.1f}°, $\delta_{{CP}}$ = {np.rad2deg(CP):.1f}°)")
     plt.legend(loc="upper right")
@@ -148,4 +150,5 @@ plt.legend(loc="upper right")
 plt.xlim(-100, 6500)
 plt.ylim(0, 14.5)
 plt.show()
+
 
