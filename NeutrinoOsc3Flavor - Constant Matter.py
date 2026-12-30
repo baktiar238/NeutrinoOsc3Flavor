@@ -23,12 +23,13 @@ def U_pmns(t12, t13, t23, CP):
     c12, s12 = np.cos(t12), np.sin(t12)
     c13, s13 = np.cos(t13), np.sin(t13)
     c23, s23 = np.cos(t23), np.sin(t23)
-    e_CP = np.exp(-1j * CP)
+    e_M = np.exp(-1j * CP)
+    e_P = np.exp(+1j * CP)
 
     return np.array([
-        [c12*c13,                     s12*c13,                     s13*e_CP],
-        [-s12*c23 - c12*s23*s13*e_CP,  c12*c23 - s12*s23*s13*e_CP,  s23*c13],
-        [ s12*s23 - c12*c23*s13*e_CP, -c12*s23 - s12*c23*s13*e_CP,  c23*c13]
+        [c12*c13,                     s12*c13,                     s13*e_M],
+        [-s12*c23 - c12*s23*s13*e_P,  c12*c23 - s12*s23*s13*e_P,  s23*c13],
+        [ s12*s23 - c12*c23*s13*e_P, -c12*s23 - s12*c23*s13*e_P,  c23*c13]
     ], dtype=complex)
 
 rho = 2.8
@@ -108,6 +109,7 @@ for CP in deltaCP_list:
     plt.legend()
     plt.grid(True)
     plt.show()
+
 
 
 
