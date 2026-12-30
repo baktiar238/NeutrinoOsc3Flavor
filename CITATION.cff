@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it and the accompanying paper."
+title: "NeutrinoOsc3Flavor"
+type: software
+authors:
+  - family-names: Farooq
+    given-names: Baktiar Wasir
+license: MIT
+repository-code: "https://github.com/baktiar238/NeutrinoOsc3Flavor"
+references:
+  - type: article
+    title: "NeutrinoOsc3Flavor: CP Phase Dependence in Three-Flavor Neutrino Oscillations: A Numerical Study in Vacuum and Matter"
+    authors:
+      - {family-names: Farooq, given-names: Baktiar Wasir}
+      - {family-names: Koranga, given-names: Bipin Singh}
+      - {family-names: Prasad, given-names: Ansh}
+      - {family-names: Khan, given-names: Imran}
+    url: "https://arxiv.org/abs/2602.02578"
+    year: 2026
